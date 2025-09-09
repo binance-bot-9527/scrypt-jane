@@ -305,3 +305,11 @@ scrypt_ensure_zero(void *p, size_t len) {
 #if !defined(asm_calling_convention)
 #define asm_calling_convention
 #endif
+
+/* Provide detect_cpu function for non-x86 architectures */
+#if !defined(CPU_X86) && !defined(CPU_X86_64)
+static size_t
+detect_cpu(void) {
+    return 0; /* No special CPU features for non-x86 */
+}
+#endif
